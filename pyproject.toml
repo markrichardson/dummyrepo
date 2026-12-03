@@ -139,6 +139,15 @@ typechecker = "both"
 # [tool.coverage.report] -- so this line, not that table, is the gate.
 coverage_fail_under = 100
 
+# CLI default: [] (plus `docutils`, which rhiza-task appends itself because marimo is in
+# the task registry). pandas is BSD-3-Clause, but its wheel's License metadata is the whole
+# bundled LICENSES text, which includes the PSF licence history table -- "GPL-compatible",
+# "the GNU General Public License (GPL)". `--fail-on=GPL;LGPL;AGPL --partial-match` matches
+# those substrings and fails the scan, though the text only says the PSF licence is
+# compatible with the GPL. A false positive; exempt pandas by name rather than loosening
+# the fail-on list.
+license_ignore_packages = ["pandas"]
+
 # pytest-rhiza from PyPI, pinned exactly rather than floored: a gate that moves under you
 # is not a gate. At rhiza-task@1.7.0 the CLI's own default is the same release but a
 # different source -- `pytest-rhiza @ git+https://github.com/Jebel-Quant/pytest-rhiza@v0.6.0`
