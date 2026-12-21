@@ -31,8 +31,7 @@ permissions:
 
 jobs:
   book:
-    uses: jebel-quant/rhiza/.github/workflows/rhiza_book.yml@v1.12.0
-    secrets: inherit
+    uses: jebel-quant/rhiza/.github/workflows/rhiza_book.yml@5ce21d8526f71ffdc8ae287c78653950a78c6c0b # v1.12.0
     permissions:
       contents: read
       pages: write
@@ -57,13 +56,13 @@ jobs:
 
     steps:
       - name: Download Rhiza book artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: book
           path: _book
 
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
