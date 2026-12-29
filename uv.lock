@@ -428,7 +428,7 @@ notebook = [{ name = "loman", specifier = ">=0.7.0" }]
 test = [
     { name = "hypothesis", specifier = ">=6.177.1" },
     { name = "pytest", specifier = ">=9.2.0" },
-    { name = "pytest-rhiza", specifier = ">=0.8.0" },
+    { name = "pytest-rhiza", specifier = ">=0.9.0" },
 ]
 
 [[package]]
@@ -1450,16 +1450,16 @@ wheels = [
 
 [[package]]
 name = "pytest-rhiza"
-version = "0.8.0"
+version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
     { name = "pytest" },
     { name = "pytest-timeout" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/55/55f5237bee39012996e46d955545db68c841c566818660d1d19992616e27/pytest_rhiza-0.8.0.tar.gz", hash = "sha256:be7537a471a813a28cba2a0c75827af2fcf6988619dc681328ef431bf6b496dc", size = 186783, upload-time = "2026-12-05T12:58:45.021Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6d/ac/adecc22e9e16d2953beab2b3ebca44a96fe5d85d0ff54e539d209be0a385/pytest_rhiza-0.9.0.tar.gz", hash = "sha256:504cdeb09ff4830ca7fa26a5afba786199f453a1191780ca318b86c8910d47e7", size = 248713, upload-time = "2026-12-29T08:16:06.294Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/e1/cfbfe56682447b64292f0012ca19d3853f6f871143d4f377a8d741120c4c/pytest_rhiza-0.8.0-py3-none-any.whl", hash = "sha256:0f9b0c9467a1e899f8e4410021d8bf30d934213791957f28f9139c83433b49a9", size = 75907, upload-time = "2026-12-05T12:58:43.743Z" },
+    { url = "https://files.pythonhosted.org/packages/34/8f/1bc2c8113e5cf119143a421de9674aa67eead46ead2b692c798603ab7950/pytest_rhiza-0.9.0-py3-none-any.whl", hash = "sha256:490ccf02d3e69402a2fa7d7618bb379fdf06de48bd7147f14d9116a81d0a9ea3", size = 93663, upload-time = "2026-12-29T08:16:05.148Z" },
 ]
 
 [[package]]

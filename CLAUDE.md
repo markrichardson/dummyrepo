@@ -200,8 +200,8 @@ unchanged by the switch.
   has a dedicated `rhiza-test` job. The re-export is now belt-and-braces rather
   than the only path.
 - **The two `pytest-rhiza` pins now agree, and the floor is load-bearing.** The
-  `test` dependency group floors it at `>=0.6.0` and `[tool.rhiza-task]
-  pytest-rhiza` pins `==0.6.0` for what `make rhiza-test` provisions on the fly.
+  `test` dependency group floors it at `>=0.9.0` and `[tool.rhiza-task]
+  pytest-rhiza` pins `==0.9.0` for what `make rhiza-test` provisions on the fly.
   They had drifted (`>=0.4.0` against `==0.2.1`); the switch to a VCS-derived
   version forced the resolution, because 0.6.0 is the first release whose python
   layer knows about `dynamic = ["version"]`. Below it, checks read
