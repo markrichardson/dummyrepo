@@ -16,6 +16,8 @@ The same Rhiza-built documentation book is published to both hosts:
 
 ## Quick Start
 
+Tested on Python 3.11 through 3.15.
+
 ### ☁️ Instant Development with GitHub Codespaces
 
 Get started immediately with a fully configured cloud development environment:

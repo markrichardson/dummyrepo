@@ -20,6 +20,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -203,11 +204,11 @@ mkdocs-extra-packages = ["mkdocstrings[python]"]
 #   marimo-folder        -- the notebooks are in `docs/notebooks`, which is the CLI default.
 #                          Keeping this unset matches Rhiza-based books such as ChebPy.
 #   source-folder, layers -- already the defaults (`src`, `python`).
-#   license-ignore-packages -- default empty, and correct: nothing here wraps or vendors a
-#                          GPL distribution, so the `license` gate's
-#                          `--fail-on=GPL;LGPL;AGPL` has nothing to forgive. Do not add
-#                          `docutils`; rhiza-task appends that itself when marimo is in the
-#                          task registry.
+
+# The scanner matches the GPL alternative in FreeType's dual FTL/GPL notice.
+# Recheck the bundled notice when the locked Matplotlib version changes.
+license-ignore-packages = ["matplotlib:3.11.2"]
+
 # tests/rhiza/ mirrors no module under src/ and never will — the checks assert about
 # the repository, not about dummypy — so the 1:1 layout checker would read the files as
 # orphan tests. Exempting the one directory keeps parity enforced everywhere else,
