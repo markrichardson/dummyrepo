@@ -259,9 +259,5 @@ The Devcontainer CI workflow builds the image but runs no lifecycle commands, so
 - **`.github/rulesets/` is listed under `exclude:` in `.rhiza/template.yml` but is not
   present in the tree** — the directory was deleted in `ecf91c9`. Branch and tag protection
   are whatever is configured in the GitHub UI; there is no checked-in ruleset to read.
-- **The two `pytest-rhiza` pins disagree.** The `test` dependency group floors it at
-  `>=0.5.0`; `[tool.rhiza-task] pytest-rhiza` pins `==0.2.1` for what `make rhiza-test`
-  provisions on the fly. Resolve deliberately — the CLI's own default names an even older
-  git tag.
 - **Radon's maintainability index drops when you document code.** Nothing here runs radon.
   Do not delete docstrings to move that number.
