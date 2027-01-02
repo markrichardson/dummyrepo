@@ -69,7 +69,9 @@ repo-owned. From v1.7.0 core ships one again, so the answer flipped back — wit
   patterns) are a per-repo decision.
 - `.github/workflows/rhiza_book.yml` — taken back at v1.7.2 to dual-publish the
   Rhiza book artifact to Cloudflare Pages while keeping Rhiza's native GitHub
-  Pages deployment enabled.
+  Pages deployment enabled. **Move its template pin by hand after each sync**:
+  `/rhiza:update` leaves this file alone, so the commit in its `uses:` line has
+  to be changed to the one for the new `ref:` in `.rhiza/template.yml`.
 - `.hadolint.yaml` — one setting, with the whole story in its header
 - `local-setup.sh` — the native-dependency provisioning hook (below). Repo-owned
   content at a CLI-fixed name and location.
