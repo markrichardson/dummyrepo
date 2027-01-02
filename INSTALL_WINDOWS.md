@@ -79,11 +79,9 @@ This command will:
 
 ### 4.1 Clone the Repository
 
-**Note**: This requires syndicate access credentials
-
 ```bash
-git clone git@github.com:[USERNAME]/dummypy.git
-cd dummypy
+git clone https://github.com/markrichardson/dummyrepo.git
+cd dummyrepo
 ```
 
 ### 4.2 Open Project in VS Code
@@ -92,19 +90,19 @@ cd dummypy
 code .
 ```
 
-This opens the dummypy project in your current VS Code window.
+This opens the dummyrepo project in your current VS Code window.
 
 ### 4.3 Run Automated Setup
 
 ```bash
-make setup
+make install
 ```
 
 **What this does**:
-- Installs the `uv` package manager
-- Creates a Python virtual environment at `~/venvs/dummypy`
+- Installs the `uv` package manager if it is missing
+- Installs Graphviz if it is missing (you may be asked for your Ubuntu password)
+- Creates a Python virtual environment in `.venv`, inside the project folder
 - Installs all project dependencies
-- Sets up Jupyter kernel integration
 - This process may take 5-10 minutes
 
 ## Step 5: Configure VS Code for Python Development
@@ -113,10 +111,10 @@ make setup
 
 1. Press `Ctrl+Shift+P` to open Command Palette
 2. Type "Python: Select Interpreter" and press Enter
-3. Look for an interpreter path like: `/home/[your-username]/venvs/dummypy/bin/python`
+3. Look for an interpreter path like: `./.venv/bin/python`
 4. If you don't see it:
    - Select "Enter interpreter path..."
-   - Type: `/home/[your-username]/venvs/dummypy/bin/python` (replace `[your-username]` with your actual Ubuntu username)
+   - Type: `/home/[your-username]/code/dummyrepo/.venv/bin/python` (replace `[your-username]` with your actual Ubuntu username)
 
 ## Step 6: Verify Your Setup
 
@@ -130,18 +128,23 @@ You should see a list of available commands.
 ### 6.2 Test Python Environment
 
 ```bash
-make python
+.venv/bin/python
 ```
 - This should start Python with the DummyPy environment
-- You should see Python version 3.13.x
+- You should see Python version 3.12.x
 - Type `exit()` to quit Python
 
-### 6.3 Test Jupyter Integration
+### 6.3 Open the Notebooks
 
-1. Open a `.ipynb` file in the `notebooks/` folder
-2. Click on the kernel selector in the top right of the notebook
-3. You should see "DummyPy" as an available kernel
-4. Select it and try running a simple cell
+The notebooks are [marimo](https://marimo.io) files in `docs/notebooks/`. Start the editor with:
+
+```bash
+make marimo
+```
+
+1. Open the URL it prints in your browser
+2. Select `demo.py` from the list
+3. Press `Ctrl+C` in the terminal to stop the editor
 
 ## Troubleshooting Common Issues
 
@@ -178,12 +181,12 @@ git config --global user.email "your.email@company.com"
 **Problem**: VS Code shows "Python interpreter not found" or similar errors.
 **Solution**:
 - Make sure you're in a WSL window (check bottom-left corner shows "WSL: Ubuntu")
-- Manually enter the interpreter path: `/home/[your-username]/venvs/dummypy/bin/python`
+- Manually enter the interpreter path: `/home/[your-username]/code/dummyrepo/.venv/bin/python`
 
 ### Permission Denied Errors
 **Problem**: Getting permission errors when running commands.
 **Solution**:
-- Make sure you're working in your home directory (`~/code/dummypy`)
+- Make sure you're working in your home directory (`~/code/dummyrepo`)
 - Don't use `sudo` unless specifically instructed
 
 ### WSL Ubuntu Won't Start
@@ -208,7 +211,7 @@ Once everything is set up, your typical workflow will be:
 
 1. **Open VS Code**
 2. **Connect to WSL**: `Ctrl+Shift+P` → "WSL: Connect to WSL"
-3. **Open your project**: `Ctrl+K, Ctrl+O` → Navigate to `/home/[username]/code/dummypy`
+3. **Open your project**: `Ctrl+K, Ctrl+O` → Navigate to `/home/[username]/code/dummyrepo`
 4. **Open terminal**: `Ctrl+Shift+` ` (backtick)
 5. **Start coding!**
 
@@ -217,20 +220,19 @@ Once everything is set up, your typical workflow will be:
 | Command | Purpose |
 |---------|---------|
 | `make help` | Show all available commands |
-| `make setup` | Set up/recreate the development environment |
+| `make install` | Create or update the development environment |
 | `make test` | Run the test suite |
-| `make lint` | Check code quality |
-| `make format` | Format code automatically |
-| `make python` | Start Python in the virtual environment |
-| `make clean` | Remove the virtual environment |
+| `make fmt` | Format the code and check its quality |
+| `make marimo` | Open the notebooks in the marimo editor |
+| `make clean` | Remove the virtual environment, other git-ignored files (except `.env`) and local branches deleted on GitHub |
 
 ## Getting Help
 
 If you run into issues not covered here:
 
-1. Check that you're in the correct directory: `pwd` should show `/home/[username]/code/dummypy`
-2. Verify your environment is active: `make info`
-3. Try recreating the environment: `make clean && make setup`
+1. Check that you're in the correct directory: `pwd` should show `/home/[username]/code/dummyrepo`
+2. Check that the required tools are installed: `make doctor`
+3. Try recreating the environment: `rm -rf .venv && make install`
 4. Contact the development team via internal channels
 
 ---
