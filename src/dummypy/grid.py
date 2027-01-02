@@ -11,6 +11,8 @@ Keeping generation in a standalone function keeps ``Grid`` a thin, testable
 value type rather than a class that both stores and manufactures its data.
 """
 
+import numbers
+
 import attrs
 import numpy as np
 import pandas as pd
@@ -28,8 +30,9 @@ def _check_n(_instance: object, _attribute: "attrs.Attribute[int]", value: objec
         TypeError: If ``value`` is not an integer (bool is rejected too).
         ValueError: If ``value`` is negative.
     """
-    # bool is a subclass of int; reject it to avoid Grid(n=True) surprises.
-    if not isinstance(value, int) or isinstance(value, bool):
+    # numbers.Integral covers NumPy integers as well as int. bool is a subclass
+    # of int; reject it to avoid Grid(n=True) surprises.
+    if not isinstance(value, numbers.Integral) or isinstance(value, bool):
         msg = f"Grid size n must be an integer, got {type(value).__name__}"
         raise TypeError(msg)
     if value < 0:
@@ -84,7 +87,7 @@ class Grid:
 
     Args:
         n: Maximum size for the grid (default: 10). Must be a non-negative
-            integer.
+            integer. A NumPy integer is accepted and stored as an ``int``.
 
     Raises:
         TypeError: If ``n`` is not an integer (e.g. a float or a bool).
@@ -135,13 +138,14 @@ class Grid:
     _y: pd.DataFrame = attrs.field(repr=False, init=False, eq=False)
 
     def __attrs_post_init__(self) -> None:
-        """Populate the x and y coordinate frames from ``n``.
+        """Normalise ``n`` to ``int`` and populate the coordinate frames from it.
 
         Uses :func:`object.__setattr__` because the class is frozen — the
         standard attrs idiom for a derived attribute on an immutable class.
         Keeping the single :func:`_build_grids` call here preserves the
         generation-vs-model split described in the module docstring.
         """
+        object.__setattr__(self, "n", int(self.n))
         x, y = _build_grids(self.n)
         object.__setattr__(self, "_x", x)
         object.__setattr__(self, "_y", y)

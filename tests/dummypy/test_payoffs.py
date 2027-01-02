@@ -156,6 +156,18 @@ def test_put_non_real_strike_raises(strike):
         put_payoff(100.0, strike)
 
 
+@pytest.mark.parametrize("payoff", [call_payoff, put_payoff])
+@pytest.mark.parametrize(
+    "strike",
+    [10**400, -(10**400), 10**5000, Fraction(10**400)],
+    ids=["int", "negative int", "int beyond the str() limit", "Fraction"],
+)
+def test_oversized_strike_raises(payoff, strike):
+    """A strike beyond the float range raises ValueError, not a raw OverflowError."""
+    with pytest.raises(ValueError, match=r"strike must be a finite real number, got .* too large for a float"):
+        payoff(1.0, strike)
+
+
 # --- Spot validation ---------------------------------------------------------
 #
 # spot is checked as strictly as strike on type and sign, but NaN (and +inf)
