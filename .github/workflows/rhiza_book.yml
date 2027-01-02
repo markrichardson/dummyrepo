@@ -24,10 +24,8 @@ on:
     branches:
       - '**'
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Each job below declares exactly the scopes it needs.
+permissions: {}
 
 jobs:
   book:
@@ -51,6 +49,7 @@ jobs:
       github.ref_name == github.event.repository.default_branch &&
       !github.event.repository.fork
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
 
