@@ -233,6 +233,23 @@ class TestGrid:
         with pytest.raises(TypeError, match="must be an integer"):
             Grid(n=True)
 
+    @pytest.mark.parametrize("dtype", [np.int64, np.uint8])
+    def test_numpy_integer_n_is_stored_as_int(self, dtype):
+        """A NumPy integer is accepted and normalised, so the grid equals its int twin."""
+        grid = Grid(n=dtype(100))
+        assert type(grid.n) is int
+        assert grid == Grid(n=100)
+        assert repr(grid) == "Grid(n=100)"
+
+    def test_largest_numpy_uint8_does_not_overflow(self):
+        """Side n + 1 is computed on an int, so the top of a narrow dtype is safe."""
+        assert Grid(n=np.uint8(255)).x.shape == (256, 256)
+
+    def test_numpy_bool_n_raises_type_error(self):
+        """A NumPy bool is rejected just as a Python bool is."""
+        with pytest.raises(TypeError, match="must be an integer"):
+            Grid(n=np.True_)
+
     def test_zero_n_is_valid(self):
         """Grid(n=0) remains valid (boundary case)."""
         grid = Grid(n=0)

@@ -21,15 +21,22 @@ def _check_strike(strike: float) -> None:
 
     Raises:
         TypeError: If ``strike`` is not a real number (bool is rejected too).
-        ValueError: If ``strike`` is not finite (NaN or infinite), or is
-            negative.
+        ValueError: If ``strike`` is not finite (NaN or infinite), is too large
+            to represent as a float, or is negative.
     """
     # bool is a subclass of int; reject it as _check_n does, rather than
     # silently pricing a strike of 1.0.
     if not isinstance(strike, numbers.Real) or isinstance(strike, bool):
         msg = f"strike must be a real number, got {type(strike).__name__}"
         raise TypeError(msg)
-    if not math.isfinite(strike):
+    try:
+        finite = math.isfinite(strike)
+    except OverflowError:
+        # An int or Fraction beyond the float range. Do not echo the value: it
+        # has hundreds of digits at least, and str() refuses very long ints.
+        msg = f"strike must be a finite real number, got {type(strike).__name__} too large for a float"
+        raise ValueError(msg) from None
+    if not finite:
         msg = f"strike must be a finite real number, got {strike}"
         raise ValueError(msg)
     if strike < 0:
