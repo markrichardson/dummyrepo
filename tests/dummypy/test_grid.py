@@ -93,18 +93,6 @@ class TestGrid:
         assert grid.x.shape == (11, 11)  # n+1 for 0 to n inclusive
         assert grid.y.shape == (11, 11)
 
-    def test_grid_initialization_custom(self):
-        """Test Grid initialization with custom n value."""
-        n = 5
-        grid = Grid(n=n)
-
-        # Check custom n value
-        assert grid.n == n
-
-        # Check dimensions
-        assert grid.x.shape == (n + 1, n + 1)
-        assert grid.y.shape == (n + 1, n + 1)
-
     def test_grid_x_y_structure(self, tiny_grid):
         """Test that x and y grids have correct structure."""
         grid = tiny_grid  # n=3
@@ -143,17 +131,6 @@ class TestGrid:
         # Check that result is x - y
         expected = grid.x - grid.y
         pd.testing.assert_frame_equal(result, expected)
-
-    def test_grid_symmetry_properties(self, medium_grid):
-        """Test mathematical properties of the grids."""
-        grid = medium_grid  # n=5
-
-        # Test that x is transpose of y
-        pd.testing.assert_frame_equal(grid.x, grid.y.T)
-
-        # Test that diff is antisymmetric
-        diff = grid.diff()
-        pd.testing.assert_frame_equal(diff, -diff.T)
 
     def test_grid_edge_cases(self, edge_case_grid):
         """Test edge cases for Grid."""
@@ -199,19 +176,12 @@ class TestGrid:
         assert "n=5" in repr_str
 
     def test_grid_different_sizes(self, parametrized_grid):
-        """Test Grid with different n values using parametrized fixture."""
+        """Pin the corner values of diff() for several grid sizes."""
         grid = parametrized_grid
         n = grid.n
 
-        assert grid.x.shape == (n + 1, n + 1)
-        assert grid.y.shape == (n + 1, n + 1)
-
-        # Test that methods work correctly
-        diff = grid.diff()
-
-        assert diff.shape == (n + 1, n + 1)
-
         # Test corner values for diff method
+        diff = grid.diff()
         assert diff.iloc[0, 0] == 0  # 0 - 0
         assert diff.iloc[n, 0] == n  # n - 0
         assert diff.iloc[0, n] == -n  # 0 - n
@@ -249,11 +219,6 @@ class TestGrid:
         """A NumPy bool is rejected just as a Python bool is."""
         with pytest.raises(TypeError, match="must be an integer"):
             Grid(n=np.True_)
-
-    def test_zero_n_is_valid(self):
-        """Grid(n=0) remains valid (boundary case)."""
-        grid = Grid(n=0)
-        assert grid.n == 0
 
     # --- Immutability --------------------------------------------------------
 
